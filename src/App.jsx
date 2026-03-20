@@ -11,6 +11,7 @@ export const App = () => {
   const [error, setError] = useState(null);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [onlyDiscount, setOnlyDiscount] = useState(false);
 
 
   const handleFetch = () => {
@@ -50,15 +51,36 @@ export const App = () => {
 
   }, [] );  
 
-  const filteredProducts = selectedCategory === "all" ? products : products.filter(product => product.category === selectedCategory);
+  const filteredProducts = products.filter(product => {
+    // Filtro categoría
+    const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
+    // Filtro descuento (No realiza ningún cambio, pues los productos de dummyJson tienen todos descuento).
+    const matchesDiscount = onlyDiscount ? product.discountPercentage > 0 : true;
+
+    return matchesCategory && matchesDiscount;
+
+  });
+
+
   const categoriesInStock = [...new Set(products.map(p => p.category))];
   const availableCategories = categories.filter(cat => categoriesInStock.includes(cat.slug));
+
+  console.log({
+  total: products.length,
+  filtrados: filteredProducts.length,
+  checkActivo: onlyDiscount,
+  categoria: selectedCategory
+});
 
   return (
     <main>
       <nav className="nav-filtration">
         <p>Category Filters:</p>
         <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
+      </nav>
+      <nav className="nav-filtration">
+        <label htmlFor="discount">Show discount products only:</label>
+        <input type="checkbox" id="discount" checked={onlyDiscount} onChange={(e) => setOnlyDiscount(e.target.checked)}/>
       </nav>
       <div className="all-products-container"> 
         {loading ? (
