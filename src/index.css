@@ -38,3 +38,10 @@ body{
 .products-loading-text, .products-error-text{
     font-size: 2rem;
 }
+
+.active {
+  font-weight: bold;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}

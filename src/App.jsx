@@ -2,12 +2,15 @@ import { useState, useEffect } from "react";
 import "./index.css"
 
 import { ProductsCard } from "./components/ProductCard.jsx"
+import { CategoryFilter } from "./components/CategoryFilter.jsx";
 
 export const App = () => {
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
 
   const handleFetch = () => {
@@ -28,10 +31,18 @@ export const App = () => {
       });
   };
 
+  const handleFetchCategories = () => {
+    fetch("https://dummyjson.com/products/categories")
+      .then(res => res.json())
+      .then(data => setCategories(data))
+      .catch(() => setCategories([]));
+  };
+
   useEffect(() => {
     const timer = setTimeout(() => {
 
       handleFetch();
+      handleFetchCategories();
 
     }, 1600);
 
@@ -39,8 +50,13 @@ export const App = () => {
 
   }, [] );  
 
+  const filteredProducts = selectedCategory === "all" ? products : products.filter(product => product.category === selectedCategory);
+  const categoriesInStock = [...new Set(products.map(p => p.category))];
+  const availableCategories = categories.filter(cat => categoriesInStock.includes(cat.slug));
+
   return (
     <main>
+      <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
       <div className="all-products-container"> 
         {loading ? (
           <p className="products-loading-text">Cargando productos...</p>
@@ -49,7 +65,7 @@ export const App = () => {
           <p className="products-error-text">{error}</p>
 
         ) : (
-          products.map(product => (
+          filteredProducts.map(product => (
             <ProductsCard key={product.id} product={product}/>
           ))
         )}
