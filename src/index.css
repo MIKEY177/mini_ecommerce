@@ -23,11 +23,6 @@ body{
 .category-filters, .discount-filters{
     display: flex;
     align-items: center;
-    align-items: center;
-
-}
-
-.discount-filters{
     margin-top: 15px;
 }
 
@@ -42,7 +37,7 @@ body{
     border-radius: 15px;
     margin: 50px;
     padding: 50px;
-    min-height: 78vh; /* CAMBIAR */
+    min-height: 72vh; /* CAMBIAR */
     background-color: beige;
     display: flex;
     flex-direction: row;
@@ -136,4 +131,12 @@ body{
 .product-rating{
     font-size: 1rem;
     font-weight: 500;
+}
+
+.search-input{
+    width: 400px;
+    font-size: 1.2rem;
+    padding: 5px;
+    border: 2px solid rgb(161, 161, 145);
+    border-radius: 5px;
 }

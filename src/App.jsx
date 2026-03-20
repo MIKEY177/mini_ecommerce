@@ -3,6 +3,7 @@ import "./index.css"
 
 import { ProductsCard } from "./components/ProductCard.jsx"
 import { CategoryFilter } from "./components/CategoryFilter.jsx";
+import { SearchBar } from "./components/SearchBar.jsx";
 
 export const App = () => {
 
@@ -12,6 +13,7 @@ export const App = () => {
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [onlyDiscount, setOnlyDiscount] = useState(false);
+  const [busqueda, setBusqueda] = useState('');
 
 
   const handleFetch = () => {
@@ -56,8 +58,10 @@ export const App = () => {
     const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
     // Filtro descuento (No realiza ningún cambio, pues los productos de dummyJson tienen todos descuento).
     const matchesDiscount = onlyDiscount ? product.discountPercentage > 0 : true;
+    // Filtro busqueda
+    const matchesSearch = product.title.toLowerCase().includes(busqueda.toLowerCase());
 
-    return matchesCategory && matchesDiscount;
+    return matchesCategory && matchesDiscount && matchesSearch;
 
   });
 
@@ -65,16 +69,19 @@ export const App = () => {
   const categoriesInStock = [...new Set(products.map(p => p.category))];
   const availableCategories = categories.filter(cat => categoriesInStock.includes(cat.slug));
 
-  console.log({
-  total: products.length,
-  filtrados: filteredProducts.length,
-  checkActivo: onlyDiscount,
-  categoria: selectedCategory
-});
+  // console.log({
+  //   total: products.length,
+  //   filtrados: filteredProducts.length,
+  //   checkActivo: onlyDiscount,
+  //   categoria: selectedCategory
+  // });
 
   return (
     <main>
       <nav className="nav-filtration">
+        <section className="search-filters">
+          <SearchBar onSearch={setBusqueda}/>
+        </section>
         <section className="category-filters">
           <p>Category Filters:</p>
           <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
