@@ -10,14 +10,31 @@ body{
 }
 
 .nav-filtration{
-    margin: 50px 50px 0px;
+    margin: 50px 50px -20px;
     display: flex;
-    align-items: center;
+    flex-direction: column;
 }
 
-.nav-filtration p{
+.nav-filtration p, .nav-filtration label{
     margin-right: 10px;
     font-size: 1.2rem;
+}
+
+.category-filters, .discount-filters{
+    display: flex;
+    align-items: center;
+    align-items: center;
+
+}
+
+.discount-filters{
+    margin-top: 15px;
+}
+
+#discount{
+    width: 18px;
+    height: 18px;
+    accent-color: brown;
 }
 
 .all-products-container{
@@ -25,7 +42,7 @@ body{
     border-radius: 15px;
     margin: 50px;
     padding: 50px;
-    min-height: 80vh; /* CAMBIAR */
+    min-height: 78vh; /* CAMBIAR */
     background-color: beige;
     display: flex;
     flex-direction: row;

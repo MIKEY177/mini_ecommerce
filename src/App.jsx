@@ -75,12 +75,14 @@ export const App = () => {
   return (
     <main>
       <nav className="nav-filtration">
-        <p>Category Filters:</p>
-        <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
-      </nav>
-      <nav className="nav-filtration">
-        <label htmlFor="discount">Show discount products only:</label>
-        <input type="checkbox" id="discount" checked={onlyDiscount} onChange={(e) => setOnlyDiscount(e.target.checked)}/>
+        <section className="category-filters">
+          <p>Category Filters:</p>
+          <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
+        </section>
+        <section className="discount-filters">
+          <label htmlFor="discount">Show discount products only:</label>
+          <input type="checkbox" id="discount" checked={onlyDiscount} onChange={(e) => setOnlyDiscount(e.target.checked)}/>
+        </section>
       </nav>
       <div className="all-products-container"> 
         {loading ? (
