@@ -17,7 +17,7 @@ export const App = () => {
     fetch("https://dummyjson.com/products")
       .then(res => {
         if (!res.ok) {
-          throw new Error("Los Productos no están disponibles ahora mismo.");
+          throw new Error("No Products are currently available.");
         }
         return res.json();
       })
@@ -56,10 +56,13 @@ export const App = () => {
 
   return (
     <main>
-      <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
+      <nav className="nav-filtration">
+        <p>Category Filters:</p>
+        <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
+      </nav>
       <div className="all-products-container"> 
         {loading ? (
-          <p className="products-loading-text">Cargando productos...</p>
+          <p className="products-loading-text">Loading Products...</p>
 
         ) : error ? (
           <p className="products-error-text">{error}</p>
