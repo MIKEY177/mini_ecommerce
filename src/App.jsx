@@ -14,6 +14,7 @@ export const App = () => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [onlyDiscount, setOnlyDiscount] = useState(false);
   const [busqueda, setBusqueda] = useState('');
+  const [sortBy, setSortBy] = useState("none");
 
 
   const handleFetch = () => {
@@ -51,19 +52,30 @@ export const App = () => {
 
     return () => clearTimeout(timer);
 
-  }, [] );  
+  }, [] );
 
-  const filteredProducts = products.filter(product => {
-    // Filtro categoría
-    const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
-    // Filtro descuento (No realiza ningún cambio, pues los productos de dummyJson tienen todos descuento).
-    const matchesDiscount = onlyDiscount ? product.discountPercentage > 0 : true;
-    // Filtro busqueda
-    const matchesSearch = product.title.toLowerCase().includes(busqueda.toLowerCase());
 
-    return matchesCategory && matchesDiscount && matchesSearch;
+  const filteredProducts = products
+    .filter(product => {
+      // Filtro categoría
+      const matchesCategory = selectedCategory === "all" || product.category === selectedCategory;
+      // Filtro descuento (No realiza ningún cambio, pues los productos de dummyJson tienen todos descuento).
+      const matchesDiscount = onlyDiscount ? product.discountPercentage > 0 : true;
+      // Filtro busqueda
+      const matchesSearch = product.title.toLowerCase().includes(busqueda.toLowerCase());
 
-  });
+      return matchesCategory && matchesDiscount && matchesSearch;
+    })
+    .sort((a, b) => {
+
+      const priceWithDiscount = (product) => (product.price) - (product.price * (product.discountPercentage / 100));
+
+      if (sortBy === "price-asc") return priceWithDiscount(a) - priceWithDiscount(b);
+      if (sortBy === "price-desc") return priceWithDiscount(b) - priceWithDiscount(a);
+      if (sortBy === "rating") return b.rating - a.rating;
+      return 0;
+    }
+  );
 
 
   const categoriesInStock = [...new Set(products.map(p => p.category))];
@@ -89,6 +101,15 @@ export const App = () => {
         <section className="discount-filters">
           <label htmlFor="discount">Show discount products only:</label>
           <input type="checkbox" id="discount" checked={onlyDiscount} onChange={(e) => setOnlyDiscount(e.target.checked)}/>
+        </section>
+        <section className="sort-filters">
+          <p>Order by:</p>
+          <select className="sort-input" onChange={(e) => setSortBy(e.target.value)}>
+            <option value="none">Default</option>
+            <option value="price-asc">Price, Ascending</option>
+            <option value="price-desc">Price, Descending</option>
+            <option value="rating">Best Rating</option>
+          </select>
         </section>
       </nav>
       <div className="all-products-container"> 

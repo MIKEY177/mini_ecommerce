@@ -20,7 +20,7 @@ body{
     font-size: 1.2rem;
 }
 
-.category-filters, .discount-filters{
+.category-filters, .discount-filters, .sort-filters{
     display: flex;
     align-items: center;
     margin-top: 15px;
@@ -37,7 +37,7 @@ body{
     border-radius: 15px;
     margin: 50px;
     padding: 50px;
-    min-height: 72vh; /* CAMBIAR */
+    min-height: 68vh; /* CAMBIAR */
     background-color: beige;
     display: flex;
     flex-direction: row;
@@ -139,4 +139,16 @@ body{
     padding: 5px;
     border: 2px solid rgb(161, 161, 145);
     border-radius: 5px;
+}
+
+.sort-input{
+    width: 160px;
+    font-size: 1rem;
+    padding: 2px;
+    border: 2px solid rgb(161, 161, 145);
+    border-radius: 5px;
+}
+
+.search-input:focus, .sort-input:focus{
+    outline: 2px solid rgb(107, 107, 96);;
 }
