@@ -15,6 +15,7 @@ export const App = () => {
   const [onlyDiscount, setOnlyDiscount] = useState(false);
   const [busqueda, setBusqueda] = useState('');
   const [sortBy, setSortBy] = useState("none");
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
 
   const handleFetch = () => {
@@ -80,6 +81,10 @@ export const App = () => {
 
   const categoriesInStock = [...new Set(products.map(p => p.category))];
   const availableCategories = categories.filter(cat => categoriesInStock.includes(cat.slug));
+  const calculateFinalPrice = (price, discount) => {
+    const finalPrice = price - (price * (discount / 100));
+    return finalPrice.toFixed(2);
+  };
 
   // console.log({
   //   total: products.length,
@@ -89,42 +94,62 @@ export const App = () => {
   // });
 
   return (
-    <main>
-      <nav className="nav-filtration">
-        <section className="search-filters">
-          <SearchBar onSearch={setBusqueda}/>
-        </section>
-        <section className="category-filters">
-          <p>Category Filters:</p>
-          <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
-        </section>
-        <section className="discount-filters">
-          <label htmlFor="discount">Show discount products only:</label>
-          <input type="checkbox" id="discount" checked={onlyDiscount} onChange={(e) => setOnlyDiscount(e.target.checked)}/>
-        </section>
-        <section className="sort-filters">
-          <p>Order by:</p>
-          <select className="sort-input" onChange={(e) => setSortBy(e.target.value)}>
-            <option value="none">Default</option>
-            <option value="price-asc">Price, Ascending</option>
-            <option value="price-desc">Price, Descending</option>
-            <option value="rating">Best Rating</option>
-          </select>
-        </section>
-      </nav>
-      <div className="all-products-container"> 
-        {loading ? (
-          <p className="products-loading-text">Loading Products...</p>
+    <>
+      <main>
+        <nav className="nav-filtration">
+          <section className="search-filters">
+            <SearchBar onSearch={setBusqueda}/>
+          </section>
+          <section className="category-filters">
+            <p>Category Filters:</p>
+            <CategoryFilter categories={availableCategories} selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory}/>
+          </section>
+          <section className="discount-filters">
+            <label htmlFor="discount">Show discount products only:</label>
+            <input type="checkbox" id="discount" checked={onlyDiscount} onChange={(e) => setOnlyDiscount(e.target.checked)}/>
+          </section>
+          <section className="sort-filters">
+            <p>Order by:</p>
+            <select className="sort-input" onChange={(e) => setSortBy(e.target.value)}>
+              <option value="none">Default</option>
+              <option value="price-asc">Price, Ascending</option>
+              <option value="price-desc">Price, Descending</option>
+              <option value="rating">Best Rating</option>
+            </select>
+          </section>
+        </nav>
+        <div className="all-products-container"> 
+          {loading ? (
+            <p className="products-loading-text">Loading Products...</p>
 
-        ) : error ? (
-          <p className="products-error-text">{error}</p>
+          ) : error ? (
+            <p className="products-error-text">{error}</p>
 
-        ) : (
-          filteredProducts.map(product => (
-            <ProductsCard key={product.id} product={product}/>
-          ))
-        )}
-      </div>
-    </main>
+          ) : (
+            filteredProducts.map(product => (
+              <div key={product.id} onClick={() => setSelectedProduct(product)} style={{ cursor: 'pointer' }}>
+                <ProductsCard key={product.id} product={product}/>
+              </div>
+            ))
+          )}
+        </div>
+      </main>
+      {selectedProduct && (
+        <div className="modal" onClick={() => setSelectedProduct(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="close-btn" onClick={() => setSelectedProduct(null)}>X</button>
+            <img src={selectedProduct.thumbnail} alt={selectedProduct.title} />
+            <h2>{selectedProduct.title}</h2>
+            <p>{selectedProduct.description}</p>
+            <div className="product-info">
+              <p>Price: <br/>${calculateFinalPrice(selectedProduct.price, selectedProduct.discountPercentage)}</p>
+              <p>Rating: <br/>⭐{selectedProduct.rating}</p>
+              <p>Brand: <br/>{selectedProduct.brand}.</p>
+              <p>Stock: <br/>{selectedProduct.stock} units.</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
