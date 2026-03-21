@@ -1,18 +1,10 @@
-# React + Vite
+# Mini E-Commerce
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- Descripción: el proyecto "Mini E-Commerce" es un Aplicativo básico hecho en React que simula el listado y filtrado de Productos para un sistema de Ventas y/o Gestión de Invetario; Incluyendo productos del API DummyJSON en https://dummyjson.com/products; Y con el objetivo de reforzar y aplicar los conocimientos de React y sus Hooks: useState y useEffect.
 
-Currently, two official plugins are available:
+- Como correrlo: Para correr el proyecto localmente se deben seguir los siguientes pasos:
+    1 - Se debe clonar el repositorio en su sistema local.
+    2 - Se deben instalar las dependencias de React necesarias para su funcionamiento mediante la terminal: Git bash ó Command Prompt (Puede que se solicite utilizar el comando npm install).
+    3 - En la terminal (de Git bash ó Command Prompt) se debe ingresar el comando: "npm run dev" y se debe esperar una respuesta.
+    4 - La terminal debería responder con un enlace del servidor local similar al formato variable: http://localhost:5173/; A este enlace se le puede dar Ctrl + Click o copiar y pegar en su navegador para visualizar el proyecto.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
